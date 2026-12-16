@@ -21,35 +21,41 @@ public class Ejemplo044 {
         // Declarar y generar arreglos en Java
         Scanner entrada = new Scanner(System.in);
         entrada.useLocale(Locale.US);
+        
         // arreglo de tipo entero
-        // int[] arreglo1 = new int[5];
-
+        int[] arreglo1 = new int[5];
         double promedio;
         int suma = 0;
-        int[] arreglo1 = {1000, 1, 2, 2000, 300};
         String acumulador = "";
-        int valor;
         // System.out.println(arreglo1.length);
         // arreglo1[2] = 1000;
+        
         for (int i = 0; i < arreglo1.length; i++) {
-            System.out.println("ingrese un  valor por favor");
-            valor = entrada.nextInt();
-            arreglo1[i] = valor;
+            System.out.println("Ingrese un valor:");
+            arreglo1[i] = entrada.nextInt();
+
+            if ((arreglo1[i] < 18) || (arreglo1[i] > 60)) {
+                arreglo1[i] = 17;
+            }
         }
+        
         for (int i = 0; i < arreglo1.length; i++) {
             suma = suma + arreglo1[i];
             acumulador = String.format("%sSubíndice o Índice %d, "
-                    + "con valor %d\n",
-                    acumulador, i, arreglo1[i]);
+                    + "con valor %d\n", 
+                    acumulador,i, arreglo1[i]);
         }
-        promedio = (double) suma / arreglo1.length;
-        acumulador = String.format("%sLa suma total es: %d\n",
-                acumulador, suma);
-        acumulador = String.format("%s el promedio es: %.2f\n",
-                acumulador, promedio);
-        System.out.printf("%s\n",
+        promedio = (double)suma / arreglo1.length;
+        /*
+        la palabra double hace que solo para esa operacion suma que era de tipo 
+        entero pase a ser de tipo decimal y asi obtener un resultado mas certero
+        */
+        acumulador = String.format("%sLa suma total es: %d\n"
+                + "El promedio es: %.2f\n", 
+                acumulador, suma, promedio);
+        System.out.printf("%s\n", 
                 acumulador);
-
+        
     }
 
 }
