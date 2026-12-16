@@ -40,5 +40,8 @@ public class Ejemplo042 {
                 acumulador);
         
     }
-
+/*
+    El double funciona para cambiar el tipo de la variable, segun lo que 
+        necesites presentar o usar.
+    */
 }
